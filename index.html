@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Таємний Санта — Червоне Різдво</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(120% 80% at 50% 0%, #5A0B1D 0%, #2A050F 55%, #14020A 100%);
+      color: #5A0B1D;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .festive-gradient {
+      background: radial-gradient(120% 55% at 50% -8%, rgba(255,140,120,0.35), transparent 62%), linear-gradient(175deg, #3A0612 0%, #7B0F22 30%, #B3122B 64%, #D93A4E 100%);
+    }
+
+    .glass-card {
+      background: rgba(255, 244, 241, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 18px 40px -12px rgba(90, 11, 29, 0.14), 0 4px 14px -2px rgba(138, 34, 54, 0.08);
+      border-radius: 28px;
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .tree-glow {
+      filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.95))
+              drop-shadow(0 0 48px rgba(255, 248, 240, 0.85))
+              drop-shadow(0 0 75px rgba(255, 255, 255, 0.65));
+      animation: pulseGlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.92))
+                drop-shadow(0 0 46px rgba(255, 248, 240, 0.8));
+      }
+      50% {
+        transform: scale(1.035);
+        filter: drop-shadow(0 0 28px rgba(255, 255, 255, 1))
+                drop-shadow(0 0 62px rgba(255, 248, 240, 0.95));
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .photo-soft-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: 0 10px 25px -8px rgba(90, 11, 29, 0.22);
+    }
+    .photo-soft-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 18px rgba(246, 239, 234, 0.65);
+      pointer-events: none;
+      border-radius: 22px;
+    }
+
+    @keyframes revealPop {
+      0% { transform: scale(0.85) rotate(-2deg); opacity: 0; }
+      70% { transform: scale(1.03) rotate(0.5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-reveal {
+      animation: revealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tree-btn { background: none; border: 0; padding: 0; cursor: pointer; outline: none; transition: transform .2s; }
+    .tree-btn:active { transform: scale(.96); }
+    .tree-btn:focus-visible { outline: 2px solid #F2C46B; outline-offset: 4px; border-radius: 24px; }
+    .tree-svg { transform-origin: 50% 100%; filter: drop-shadow(0 8px 14px rgba(0,0,0,.38)); animation: treeBreath 5s ease-in-out infinite; }
+    .tree-btn.wobble .tree-svg { animation: treeWobble .75s ease; }
+    @keyframes treeBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+    @keyframes treeWobble {
+      0% { transform: rotate(0) scale(1); } 18% { transform: rotate(-4.5deg) scale(1.05); }
+      38% { transform: rotate(3.5deg) scale(1.04); } 58% { transform: rotate(-2deg) scale(1.02); }
+      78% { transform: rotate(1deg) scale(1.01); } 100% { transform: rotate(0) scale(1); }
+    }
+    .tree-halo { position: absolute; inset: 6%; border-radius: 50%; filter: blur(26px); transition: background .4s, opacity .4s;
+      background: radial-gradient(circle, rgba(255,214,120,.6), transparent 70%); }
+    .tree-wrap[data-mode="multi"] .tree-halo { background: radial-gradient(circle, rgba(255,120,200,.5), rgba(92,224,255,.25) 55%, transparent 72%); }
+    .tree-wrap[data-mode="ice"] .tree-halo { background: radial-gradient(circle, rgba(200,235,255,.55), transparent 70%); }
+    .tree-wrap[data-mode="off"] .tree-halo { opacity: .12; }
+    .tree-wrap.pulse .tree-halo { animation: haloPulse .8s ease-out; }
+    @keyframes haloPulse { 0% { transform: scale(.9); opacity: .5; } 40% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(1); opacity: .7; } }
+    .bulb { fill: currentColor; color: #FFD76A; filter: drop-shadow(0 0 3px currentColor); animation: twinkle 1.7s ease-in-out infinite; transition: color .3s; }
+    @keyframes twinkle { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    .tree-wrap[data-mode="multi"] .b0 { color: #FF4D5E; } .tree-wrap[data-mode="multi"] .b1 { color: #FFD76A; }
+    .tree-wrap[data-mode="multi"] .b2 { color: #5CE0FF; } .tree-wrap[data-mode="multi"] .b3 { color: #FF9BE0; }
+    .tree-wrap[data-mode="ice"] .bulb { color: #EAF6FF; }
+    .tree-wrap[data-mode="off"] .bulb { color: #1B4A2E; filter: none; animation: none; opacity: .55; }
+    .tree-wrap[data-mode="off"] .tree-star { fill: #8A7A3A; }
+    .tree-star { filter: drop-shadow(0 0 5px rgba(255,215,106,.9)); }
+    .spark-layer { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+    .spark { position: absolute; left: 50%; top: 48%; width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 8px currentColor; animation: sparkFly .9s ease-out forwards; }
+    @keyframes sparkFly { from { transform: translate(0,0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+  </style>
+</head>
+<body class="sm:py-6">
+
+  <div id="app-shell" class="relative w-full sm:w-[412px] h-[100dvh] sm:h-[850px] sm:rounded-[44px] sm:border-[8px] sm:border-[#F2C46B]/30 sm:shadow-[0_30px_70px_-15px_rgba(59,38,24,0.32)] overflow-hidden flex flex-col festive-gradient select-none">
+
+    <header class="relative z-30 flex items-center justify-between px-5 pt-4 pb-2">
+      <button id="btn-home" onclick="handleHeaderBack()" class="glass-pill w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white/40 transition active:scale-95" title="До вибору кімнати / на головну">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+      </button>
+
+      <div id="header-status-pill" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-white tracking-wide flex items-center gap-1.5 shadow-sm max-w-[205px]">
+        <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-200 animate-pulse shrink-0"></span>
+        <span id="status-text" class="truncate">Обери кімнату</span>
+      </div>
+
+      <button id="btn-admin-header" onclick="openAdminGate()" class="hidden glass-pill px-3 h-10 rounded-full flex items-center gap-1.5 text-white text-xs font-medium hover:bg-white/40 transition active:scale-95" title="Режим Адміна">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <span>Адмін</span>
+      </button>
+      <div id="header-spacer" class="w-10"></div>
+    </header>
+
+    <div id="connection-banner" class="relative z-20 px-5 pb-1 flex justify-center"></div>
+
+    <main id="main-content" class="relative z-20 flex-1 overflow-y-auto no-scrollbar px-5 pb-6 flex flex-col"></main>
+
+    <div id="toast" class="pointer-events-none fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300 transform translate-y-2">
+      <div id="toast-inner" class="bg-[#5A0B1D] text-[#FFF3EF] text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+        Повідомлення
+      </div>
+    </div>
+
+    <div id="admin-pin-modal" class="hidden absolute inset-0 z-40 bg-[#5A0B1D]/45 backdrop-blur-md flex items-center justify-center p-6">
+      <div class="glass-card w-full p-6 text-center animate-card">
+        <div class="w-12 h-12 rounded-2xl bg-[#8A2236]/15 text-[#5A0B1D] mx-auto mb-3 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-[#5A0B1D]">Панель Адміна</h3>
+        <p class="text-xs text-[#8A2236] mt-1">Введіть PIN-код цієї кімнати</p>
+
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••"
+          class="mt-4 w-full text-center text-2xl tracking-[0.4em] font-semibold bg-white/80 border border-[#C4505F]/40 rounded-2xl py-3 text-[#5A0B1D] focus:outline-none focus:ring-2 focus:ring-[#8A2236]"
+          onkeydown="if(event.key==='Enter') verifyPin()" />
+
+        <div class="grid grid-cols-2 gap-2.5 mt-4">
+          <button onclick="closeAdminGate()" class="py-3 rounded-2xl bg-white/70 text-[#8A2236] text-sm font-medium hover:bg-white transition">Скасувати</button>
+          <button onclick="verifyPin()" class="py-3 rounded-2xl bg-[#5A0B1D] text-[#FFF3EF] text-sm font-medium hover:bg-[#7A1029] transition">Увійти</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-preview-modal" class="hidden absolute inset-0 z-40 bg-[#5A0B1D]/50 backdrop-blur-md flex flex-col justify-end sm:justify-center p-4">
+      <div class="glass-card w-full max-h-[88%] overflow-y-auto no-scrollbar p-5 animate-card relative">
+        <button onclick="closeAdminPreview()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#5A0B1D]/10 text-[#5A0B1D] flex items-center justify-center hover:bg-[#5A0B1D]/20">✕</button>
+        <div id="admin-preview-content"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    let initializeApp, getAuth, signInAnonymously, signInWithCustomToken, getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection;
+
+    const manualFirebaseConfig = {
+      apiKey: "AIzaSyCUc6VafokLHm5BICtkuaOe4j-0n0TzIhA",
+      authDomain: "secret-santa-app-2883b.firebaseapp.com",
+      projectId: "secret-santa-app-2883b",
+      storageBucket: "secret-santa-app-2883b.firebasestorage.app",
+      messagingSenderId: "453474340865",
+      appId: "1:453474340865:web:5b39a94f6806aaf0f77000"
+    };
+
+    let activeFirebaseConfig = null;
+    let isFirebaseReady = false;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'secret-santa-cocoa';
+    const isEnvFirebase = typeof __firebase_config !== 'undefined';
+
+    if (isEnvFirebase) {
+      try {
+        activeFirebaseConfig = JSON.parse(__firebase_config);
+      } catch (e) {
+        console.warn('Не вдалося розпарсити __firebase_config', e);
+      }
+    } else if (manualFirebaseConfig.apiKey && !manualFirebaseConfig.apiKey.includes('PASTE_YOUR')) {
+      activeFirebaseConfig = manualFirebaseConfig;
+    }
+
+    const LOCAL_ROOMS_KEY = 'secret_santa_rooms_v2';
+
+    const DEFAULT_GIFT_CATEGORIES = [
+      'Затишок (свічка, плед, шкарпетки)',
+      'Щось смачне / кава / чай',
+      'Книга або канцелярія',
+      'Для творчості / хобі',
+      "Б'юті / догляд",
+      'Повний сюрприз на твій смак'
+    ];
+
+    function generateReadableCode(length = 6) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let result = '';
+      for (let i = 0; i < length; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
+    }
+
+    let currentView = 'lobby';
+    let lobbyTab = 'join';
+    let createdRoomSummary = null;
+    let draftNewRoomCode = generateReadableCode();
+
+    let currentRoom = null;
+    let participants = [];
+    let unsubRoom = null;
+    let unsubParticipants = null;
+
+    let activePlayerId = null;
+    let draftParticipant = null;
+    let surveySlide = 0;
+    let draftPhotoIndex = 0;
+    let resultPhotoIndex = 0;
+    let isGiftOpened = false;
+    let adminTab = 'pairs';
+    let personalKey = '';
+    let personalHandled = false;
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function syncDraftFieldsFromDom() {
+      if (!draftParticipant) return;
+      const wishEl = document.getElementById('draft-wish-text');
+      if (wishEl) draftParticipant.wishText = wishEl.value;
+      const redEl = document.getElementById('draft-red-flags');
+      if (redEl) draftParticipant.redFlags = redEl.value;
+    }
+
+    async function initBackend() {
+      render();
+
+      if (activeFirebaseConfig) {
+        try {
+          const FB = 'https://www.gstatic.com/firebasejs/11.6.1/';
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import(FB + 'firebase-app.js'),
+            import(FB + 'firebase-auth.js'),
+            import(FB + 'firebase-firestore.js')
+          ]);
+          ({ initializeApp } = appMod);
+          ({ getAuth, signInAnonymously, signInWithCustomToken } = authMod);
+          ({ getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection } = fsMod);
+          const app = initializeApp(activeFirebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          currentUser = auth.currentUser;
+          isFirebaseReady = true;
+        } catch (err) {
+          console.error('Помилка ініціалізації Firebase, перехід у локальний режим:', err);
+          isFirebaseReady = false;
+        }
+      }
+
+      updateConnectionBanner();
+
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        personalKey = (urlParams.get('me') || '').trim();
+        const roomParam = (urlParams.get('room') || '').trim().toUpperCase();
+        if (roomParam) {
+          await joinRoomByCode(roomParam, true);
+        } else {
+          currentView = 'lobby';
+          render();
+        }
+      } catch (err) {
+        console.error('Помилка завантаження кімнати з URL:', err);
+        currentView = 'lobby';
+        render();
+      }
+    }
+
+    function updateConnectionBanner() {
+      const banner = document.getElementById('connection-banner');
+      if (!banner) return;
+      if (isFirebaseReady) {
+        banner.innerHTML = `
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-950/25 text-white/90 text-[10px] font-medium backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+            <span>Firebase Live • Синхронізація в реальному часі</span>
+          </div>
+        `;
+      } else {
+        banner.innerHTML = `
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#5A0B1D]/25 text-white/90 text-[10px] font-medium backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+            <span>Локальний режим</span>
+          </div>
+        `;
+      }
+    }
+
+    function getRoomDocRef(code) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+    }
+
+    function getParticipantsColRef(code) {
+      return collection(db, 'artifacts', appId, 'public', 'data', `room_${code}_participants`);
+    }
+
+    function getParticipantDocRef(code, participantId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', `room_${code}_participants`, participantId);
+    }
+
+    function getLocalStore() {
+      try {
+        const raw = localStorage.getItem(LOCAL_ROOMS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalStore(store) {
+      try {
+        localStorage.setItem(LOCAL_ROOMS_KEY, JSON.stringify(store));
+      } catch (e) {
+        showToast('Не вдалося зберегти локально (спробуй менше фото)');
+      }
+    }
+
+    async function checkRoomExists(code) {
+      if (isFirebaseReady && currentUser) {
+        const snap = await getDoc(getRoomDocRef(code));
+        return snap.exists();
+      } else {
+        const store = getLocalStore();
+        return Boolean(store[code]);
+      }
+    }
+
+    async function findFreeRoomCode() {
+      for (let i = 0; i < 15; i++) {
+        const candidate = generateReadableCode(6);
+        const exists = await checkRoomExists(candidate);
+        if (!exists) return candidate;
+      }
+      return generateReadableCode(7);
+    }
+
+    window.regenerateDraftCode = async function() {
+      draftNewRoomCode = await findFreeRoomCode();
+      const el = document.getElementById('create-room-code-display');
+      if (el) el.textContent = draftNewRoomCode;
+      showToast('Згенеровано новий вільний код: ' + draftNewRoomCode);
+    };
+
+    window.createNewRoom = async function() {
+      const titleInput = document.getElementById('create-room-title');
+      const budgetInput = document.getElementById('create-room-budget');
+      const pinInput = document.getElementById('create-room-pin');
+
+      const title = (titleInput?.value || '').trim() || 'Таємний Санта 2026';
+      const budgetNum = parseInt(budgetInput?.value || '500', 10);
+      const budgetAmount = isNaN(budgetNum) || budgetNum <= 0 ? 500 : budgetNum;
+      const adminPin = (pinInput?.value || '').trim() || '1234';
+
+      let code = draftNewRoomCode;
+      if (await checkRoomExists(code)) {
+        code = await findFreeRoomCode();
+        draftNewRoomCode = code;
+      }
+
+      const newRoomData = {
+        code,
+        title,
+        budgetAmount,
+        adminPin,
+        gameStatus: 'collecting',
+        noMutualPairs: true,
+        giftCategories: [...DEFAULT_GIFT_CATEGORIES],
+        createdAt: Date.now()
+      };
+
+      if (isFirebaseReady && currentUser) {
+        try {
+          await setDoc(getRoomDocRef(code), newRoomData);
+        } catch (err) {
+          console.error(err);
+          showToast('Помилка створення кімнати у Firebase. Перевір правила Firestore.');
+          return;
+        }
+      } else {
+        const store = getLocalStore();
+        store[code] = { room: newRoomData, participants: [] };
+        saveLocalStore(store);
+      }
+
+      createdRoomSummary = newRoomData;
+      draftNewRoomCode = await findFreeRoomCode();
+      renderLobby();
+      showToast(`Гру ${code} створено!`);
+    };
+
+    window.joinRoomByCode = async function(rawCode, silentIfMissing = false) {
+      const code = (rawCode || document.getElementById('join-room-input')?.value || '')
+        .trim()
+        .toUpperCase();
+
+      if (!code) {
+        showToast('Введи код кімнати');
+        return;
+      }
+
+      detachRoomListeners();
+      currentView = 'loading';
+      render();
+
+      if (isFirebaseReady && currentUser) {
+        try {
+          const roomSnap = await getDoc(getRoomDocRef(code));
+          if (!roomSnap.exists()) {
+            if (!silentIfMissing) showToast(`Кімнату з кодом "${code}" не знайдено`);
+            currentRoom = null;
+            participants = [];
+            syncUrlParam(null);
+            currentView = 'lobby';
+            render();
+            return;
+          }
+
+          currentRoom = roomSnap.data();
+          syncUrlParam(code);
+
+          unsubRoom = onSnapshot(getRoomDocRef(code), (snap) => {
+            if (snap.exists()) {
+              currentRoom = snap.data();
+              updateHeaderUI();
+              if (currentView !== 'survey' && currentView !== 'admin') render();
+            }
+          });
+
+          unsubParticipants = onSnapshot(getParticipantsColRef(code), (querySnap) => {
+            const list = [];
+            querySnap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            participants = list;
+            if (currentView !== 'survey' && currentView !== 'admin') render();
+          });
+
+          currentView = 'room_welcome';
+          render();
+        } catch (err) {
+          console.error(err);
+          showToast('Помилка підключення до кімнати');
+          currentView = 'lobby';
+          render();
+        }
+      } else {
+        const store = getLocalStore();
+        if (!store[code]) {
+          if (!silentIfMissing) showToast(`Кімнату "${code}" не знайдено`);
+          currentRoom = null;
+          participants = [];
+          syncUrlParam(null);
+          currentView = 'lobby';
+          render();
+          return;
+        }
+        currentRoom = store[code].room;
+        participants = store[code].participants || [];
+        syncUrlParam(code);
+        currentView = 'room_welcome';
+        render();
+      }
+    };
+
+    function detachRoomListeners() {
+      if (unsubRoom) { unsubRoom(); unsubRoom = null; }
+      if (unsubParticipants) { unsubParticipants(); unsubParticipants = null; }
+    }
+
+    function syncUrlParam(code) {
+      try {
+        const url = new URL(window.location.href);
+        if (code) url.searchParams.set('room', code);
+        else { url.searchParams.delete('room'); url.searchParams.delete('me'); }
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {}
+    }
+
+    function getInviteLink(code) {
+      try {
+        const base = window.location.href.split('#')[0].split('?')[0];
+        return `${base}?room=${encodeURIComponent(code)}`;
+      } catch (e) {
+        return `?room=${encodeURIComponent(code)}`;
+      }
+    }
+
+    window.copyTextSafe = function(text, successMsg = 'Скопійовано!') {
+      const fallback = function() {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(ok ? successMsg : 'Не вдалося скопіювати лінк');
+        } catch (e) {
+          showToast('Не вдалося скопіювати лінк');
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    };
+
+    async function persistRoomUpdate(patch) {
+      if (!currentRoom) return;
+      currentRoom = { ...currentRoom, ...patch };
+      if (isFirebaseReady && currentUser) {
+        await updateDoc(getRoomDocRef(currentRoom.code), patch);
+      } else {
+        const store = getLocalStore();
+        if (store[currentRoom.code]) {
+          store[currentRoom.code].room = currentRoom;
+          saveLocalStore(store);
+        }
+        updateHeaderUI();
+      }
+    }
+
+    async function persistParticipantSave(participantObj) {
+      if (!currentRoom) return;
+      if (isFirebaseReady && currentUser) {
+        await setDoc(getParticipantDocRef(currentRoom.code, participantObj.id), participantObj);
+      } else {
+        const store = getLocalStore();
+        const entry = store[currentRoom.code];
+        if (entry) {
+          const idx = entry.participants.findIndex(p => p.id === participantObj.id);
+          if (idx >= 0) entry.participants[idx] = participantObj;
+          else entry.participants.push(participantObj);
+          participants = entry.participants;
+          saveLocalStore(store);
+        }
+      }
+    }
+
+    async function persistParticipantDelete(participantId) {
+      if (!currentRoom) return;
+      if (isFirebaseReady && currentUser) {
+        await deleteDoc(getParticipantDocRef(currentRoom.code, participantId));
+      } else {
+        const store = getLocalStore();
+        const entry = store[currentRoom.code];
+        if (entry) {
+          entry.participants = entry.participants.filter(p => p.id !== participantId);
+          entry.participants.forEach(p => {
+            if (p.assignedToId === participantId) p.assignedToId = '';
+          });
+          participants = entry.participants;
+          saveLocalStore(store);
+        }
+      }
+    }
+
+    async function persistAllAssignments(assignmentsMap) {
+      if (!currentRoom) return;
+      if (isFirebaseReady && currentUser) {
+        const updates = participants.map(p =>
+          updateDoc(getParticipantDocRef(currentRoom.code, p.id), {
+            assignedToId: assignmentsMap[p.id] || ''
+          })
+        );
+        await Promise.all(updates);
+        participants.forEach(p => { p.assignedToId = assignmentsMap[p.id] || ''; });
+      } else {
+        const store = getLocalStore();
+        const entry = store[currentRoom.code];
+        if (entry) {
+          entry.participants.forEach(p => {
+            p.assignedToId = assignmentsMap[p.id] || '';
+          });
+          participants = entry.participants;
+          saveLocalStore(store);
+        }
+      }
+    }
+
+    window.handleHeaderBack = function() {
+      if (currentView === 'lobby' || currentView === 'loading') {
+        showToast('Обери або створи кімнату для гри 🎄');
+        return;
+      }
+      if (currentView === 'room_welcome') {
+        detachRoomListeners();
+        currentRoom = null;
+        participants = [];
+        syncUrlParam(null);
+        createdRoomSummary = null;
+        currentView = 'lobby';
+        render();
+        return;
+      }
+      syncDraftFieldsFromDom();
+      currentView = 'room_welcome';
+      render();
+    };
+
+    function updateHeaderUI() {
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+      const adminBtn = document.getElementById('btn-admin-header');
+      const spacer = document.getElementById('header-spacer');
+
+      if (!currentRoom || currentView === 'lobby' || currentView === 'loading') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-200 animate-pulse shrink-0';
+        text.textContent = currentView === 'loading' ? 'Завантаження...' : 'Вибір кімнати';
+        adminBtn.classList.add('hidden');
+        spacer.classList.remove('hidden');
+        return;
+      }
+
+      adminBtn.classList.remove('hidden');
+      spacer.classList.add('hidden');
+
+      if (currentRoom.gameStatus === 'drawn') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-300 shrink-0';
+        text.textContent = `${currentRoom.code} • Розподілено`;
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-200 animate-pulse shrink-0';
+        text.textContent = `Код: ${currentRoom.code}`;
+      }
+    }
+
+    function renderLoading() {
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <div class="flex-1 flex flex-col items-center justify-center text-center animate-card">
+          <div class="glass-card p-6 space-y-2">
+            <div class="text-2xl">🎄</div>
+            <p class="text-xs font-semibold text-[#5A0B1D]">Підключаємо кімнату...</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLobby() {
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between pt-1 pb-2 animate-card">
+          <div class="text-center mt-1">
+            <div class="flex justify-center my-1">${treeMarkup('w-28 h-28')}</div>
+            <h1 class="text-2xl font-bold text-white tracking-tight drop-shadow-sm">Таємний Санта</h1>
+            <p class="text-xs text-white/85 mt-1">Увійди в кімнату за кодом або створи свою гру</p>
+          </div>
+
+          <div class="glass-card p-5 space-y-4 my-auto">
+            <div class="grid grid-cols-2 gap-1.5 bg-[#8A2236]/12 p-1 rounded-2xl">
+              <button onclick="setLobbyTab('join')"
+                class="py-2.5 rounded-xl text-xs font-semibold transition ${
+                  lobbyTab === 'join' ? 'bg-[#5A0B1D] text-[#FFF3EF] shadow-sm' : 'text-[#8A2236] hover:text-[#5A0B1D]'
+                }">
+                🔑 Приєднатися
+              </button>
+              <button onclick="setLobbyTab('create')"
+                class="py-2.5 rounded-xl text-xs font-semibold transition ${
+                  lobbyTab === 'create' ? 'bg-[#5A0B1D] text-[#FFF3EF] shadow-sm' : 'text-[#8A2236] hover:text-[#5A0B1D]'
+                }">
+                ✨ Створити гру
+              </button>
+            </div>
+
+            ${lobbyTab === 'join' ? `
+              <div class="space-y-3.5 pt-1">
+                <div>
+                  <label class="block text-xs font-medium text-[#8A2236] mb-1.5 ml-1">Код кімнати</label>
+                  <input id="join-room-input" type="text" maxlength="10" placeholder="Введи код кімнати"
+                    class="w-full uppercase text-center tracking-[0.25em] font-bold text-base bg-white/90 border border-[#C4505F]/40 rounded-2xl px-4 py-3.5 text-[#5A0B1D] placeholder-[#B04A5A]/50 focus:outline-none focus:ring-2 focus:ring-[#8A2236]"
+                    onkeydown="if(event.key==='Enter') joinRoomByCode()" />
+                </div>
+
+                <button onclick="joinRoomByCode()"
+                  class="w-full py-3.5 rounded-2xl bg-[#5A0B1D] hover:bg-[#7A1029] text-[#FFF3EF] font-semibold text-sm shadow-md transition active:scale-95">
+                  Увійти в гру
+                </button>
+              </div>
+            ` : renderCreateRoomForm()}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCreateRoomForm() {
+      if (createdRoomSummary) {
+        const inviteUrl = getInviteLink(createdRoomSummary.code);
+        return `
+          <div class="space-y-3.5 text-center animate-card">
+            <div class="w-12 h-12 rounded-2xl bg-[#1F6B45]/15 text-[#1F6B45] mx-auto flex items-center justify-center text-2xl">🎉</div>
+            <div>
+              <h3 class="text-base font-bold text-[#5A0B1D]">Кімнату створено!</h3>
+              <p class="text-xs text-[#8A2236] mt-0.5">${escapeHtml(createdRoomSummary.title)} • ~${createdRoomSummary.budgetAmount} грн</p>
+            </div>
+
+            <div class="bg-white/85 border border-[#A8384D]/25 rounded-2xl p-3 space-y-2">
+              <div class="text-[11px] text-[#A8384D] font-medium">Унікальний код гри:</div>
+              <div class="flex items-center justify-center gap-2">
+                <span class="text-xl font-bold tracking-[0.25em] text-[#5A0B1D]">${createdRoomSummary.code}</span>
+                <button onclick="copyTextSafe('${createdRoomSummary.code}', 'Код кімнати скопійовано!')"
+                  class="px-2.5 py-1 rounded-xl bg-[#8A2236]/15 text-[11px] font-semibold text-[#5A0B1D] hover:bg-[#8A2236]/25">
+                  Копіювати
+                </button>
+              </div>
+              <div class="text-[11px] text-[#8A2236]">PIN-код адміна: <strong>${escapeHtml(createdRoomSummary.adminPin)}</strong></div>
+            </div>
+
+            <button onclick="copyTextSafe('${escapeAttr(inviteUrl)}', 'Посилання-запрошення скопійовано!')"
+              class="w-full py-3 rounded-2xl bg-[#8A2236] hover:bg-[#6F1A2B] text-white text-xs font-semibold shadow transition active:scale-95">
+              🔗 Скопіювати посилання для друзів
+            </button>
+
+            <button onclick="enterCreatedRoom()"
+              class="w-full py-3 rounded-2xl bg-[#5A0B1D] hover:bg-[#7A1029] text-[#FFF3EF] text-xs font-semibold shadow-md transition active:scale-95">
+              Перейти в кімнату →
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-3 pt-0.5">
+          <div>
+            <label class="block text-[11px] font-medium text-[#8A2236] mb-1">Назва гри / компанії</label>
+            <input id="create-room-title" type="text" placeholder="Назва гри"
+              class="w-full bg-white/90 border border-[#C4505F]/35 rounded-xl px-3.5 py-2.5 text-xs text-[#5A0B1D] focus:outline-none focus:ring-2 focus:ring-[#8A2236]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-[#8A2236] mb-1">Бюджет (грн)</label>
+              <input id="create-room-budget" type="number" min="50" step="50" value="500"
+                class="w-full bg-white/90 border border-[#C4505F]/35 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#5A0B1D] focus:outline-none focus:ring-2 focus:ring-[#8A2236]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-[#8A2236] mb-1">PIN-код Адміна</label>
+              <input id="create-room-pin" type="text" inputmode="numeric" maxlength="8" value="1234"
+                class="w-full bg-white/90 border border-[#C4505F]/35 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#5A0B1D] focus:outline-none focus:ring-2 focus:ring-[#8A2236]" />
+            </div>
+          </div>
+
+          <div class="bg-[#8A2236]/10 rounded-2xl p-3 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-[#8A2236] font-semibold">Вільний код кімнати</div>
+              <div id="create-room-code-display" class="text-base font-bold tracking-[0.2em] text-[#5A0B1D] mt-0.5">${draftNewRoomCode}</div>
+            </div>
+            <button type="button" onclick="regenerateDraftCode()"
+              class="px-3 py-2 rounded-xl bg-white/85 hover:bg-white text-[11px] font-medium text-[#5A0B1D] shadow-sm transition active:scale-95">
+              🔄 Інший код
+            </button>
+          </div>
+
+          <button onclick="createNewRoom()"
+            class="w-full py-3.5 rounded-2xl bg-[#5A0B1D] hover:bg-[#7A1029] text-[#FFF3EF] font-semibold text-sm shadow-md transition active:scale-95">
+            Створити кімнату
+          </button>
+        </div>
+      `;
+    }
+
+    window.setLobbyTab = function(tab) {
+      lobbyTab = tab;
+      createdRoomSummary = null;
+      renderLobby();
+    };
+
+    function renderRoomWelcome() {
+      const main = document.getElementById('main-content');
+      const budgetLabel = `~${currentRoom.budgetAmount} грн`;
+
+      main.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between pt-1 pb-2 animate-card">
+          <div class="mt-1">
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+              <div class="inline-flex items-center gap-1.5 glass-pill px-3 py-1 rounded-full text-xs font-medium text-white">
+                <span>🎄</span>
+                <span>Бюджет: <strong>${escapeHtml(budgetLabel)}</strong></span>
+              </div>
+              <button onclick="copyTextSafe('${escapeAttr(getInviteLink(currentRoom.code))}', 'Посилання-запрошення скопійовано!')"
+                class="inline-flex items-center gap-1 glass-pill px-3 py-1 rounded-full text-xs font-medium text-white hover:bg-white/35 transition active:scale-95">
+                <span>🔗 Запросити</span>
+              </button>
+            </div>
+
+            <h1 class="text-[28px] leading-[1.15] font-semibold text-white tracking-tight drop-shadow-sm">
+              ${escapeHtml(currentRoom.title)}
+            </h1>
+            <p class="text-white/85 text-xs mt-1.5 font-light">
+              Збери свою картку-вішліст у каруселі та дізнайся, кому готуватимеш подарунок.
+            </p>
+          </div>
+
+          <div class="my-2 flex items-center justify-center py-1">${treeMarkup('w-44 h-44')}</div>
+
+          <div class="glass-card p-5 space-y-3.5">
+            <div>
+              <label class="block text-xs font-medium text-[#8A2236] mb-1.5 ml-1">Як тебе звати?</label>
+              <div class="flex gap-2">
+                <input id="player-name-input" type="text" placeholder="Введи своє ім'я..."
+                  class="flex-1 bg-white/90 border border-[#C4505F]/35 rounded-2xl px-4 py-3 text-sm text-[#5A0B1D] placeholder-[#B04A5A]/60 focus:outline-none focus:ring-2 focus:ring-[#8A2236]"
+                  onkeydown="if(event.key==='Enter') handleStartPlayer()" />
+                <button onclick="handleStartPlayer()" class="bg-[#5A0B1D] hover:bg-[#7A1029] text-[#FFF3EF] font-medium text-sm px-5 py-3 rounded-2xl shadow-md transition active:scale-95 whitespace-nowrap">
+                  Почати
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-1 border-t border-[#A8384D]/15">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-medium text-[#8A2236]">Учасники в кімнаті:</span>
+                <span class="text-[11px] text-[#A8384D]">${participants.length} гравців</span>
+              </div>
+              ${participants.length > 0 ? `
+                <div class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto no-scrollbar">
+                  ${participants.map(p => `
+                    <button onclick="selectExistingPlayer('${p.id}')"
+                      class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#8A2236]/10 hover:bg-[#8A2236]/20 text-[#5A0B1D] transition flex items-center gap-1.5 active:scale-95">
+                      <span>${escapeHtml(p.name)}</span>
+                      ${currentRoom.gameStatus === 'drawn' && p.assignedToId ? '<span class="text-[10px] text-[#1F6B45]">🎁</span>' : ''}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : `
+                <p class="text-[11px] text-[#A8384D] italic">Учасників поки немає.</p>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.handleStartPlayer = function() {
+      const input = document.getElementById('player-name-input');
+      const rawName = (input?.value || '').trim();
+      if (!rawName) {
+        showToast("Будь ласка, введи своє ім'я");
+        input?.focus();
+        return;
+      }
+
+      const existing = participants.find(p => p.name.toLowerCase() === rawName.toLowerCase());
+      if (existing) {
+        selectExistingPlayer(existing.id);
+        return;
+      }
+
+      if (currentRoom.gameStatus === 'drawn') {
+        showToast("Жеребкування вже проведено! Обери своє ім'я зі списку або звернись до адміна.");
+        return;
+      }
+
+      draftParticipant = {
+        id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: rawName,
+        categories: [],
+        wishText: '',
+        links: [],
+        photos: [],
+        redFlags: '',
+        assignedToId: '',
+        accessKey: Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8),
+        createdAt: Date.now()
+      };
+      activePlayerId = draftParticipant.id;
+      surveySlide = 0;
+      draftPhotoIndex = 0;
+      currentView = 'survey';
+      render();
+    };
+
+    window.selectExistingPlayer = function(id) {
+      const player = participants.find(p => p.id === id);
+      if (!player) return;
+      if (currentRoom.gameStatus === 'drawn') {
+        const me = findPersonal();
+        if (!me || me.id !== id) {
+          showToast('Результат відкривається лише за особистим посиланням 🔒');
+          return;
+        }
+      }
+      activePlayerId = id;
+
+      if (currentRoom.gameStatus === 'drawn' && player.assignedToId) {
+        isGiftOpened = false;
+        resultPhotoIndex = 0;
+        currentView = 'result';
+        render();
+        return;
+      }
+
+      draftParticipant = {
+        id: player.id,
+        name: player.name,
+        categories: [...(player.categories || [])],
+        wishText: player.wishText || '',
+        links: [...(player.links || [])],
+        photos: [...(player.photos || [])],
+        redFlags: player.redFlags || '',
+        assignedToId: player.assignedToId || '',
+        accessKey: player.accessKey || '',
+        createdAt: player.createdAt || Date.now()
+      };
+      surveySlide = 0;
+      draftPhotoIndex = 0;
+      currentView = 'survey';
+      render();
+    };
+
+    const SLIDE_META = [
+      { pill: '1. Ідеї', title: 'Швидкий вибір', subtitle: 'Обери 1 або кілька напрямків' },
+      { pill: '2. Вішліст', title: 'Конкретні бажання', subtitle: 'Опиши деталі та додай посилання' },
+      { pill: '3. Фото', title: 'Візуальні референси', subtitle: 'Завантаж фото з пристрою' },
+      { pill: '4. Табу', title: 'Червоні прапорці', subtitle: 'Чого точно не варто дарувати' },
+      { pill: '5. Фінал', title: 'Твоя картка-пост', subtitle: 'Перевір і збережи свій вішліст' }
+    ];
+
+    function renderSurvey() {
+      const main = document.getElementById('main-content');
+      const meta = SLIDE_META[surveySlide];
+      const budgetLabel = `~${currentRoom.budgetAmount} грн`;
+
+      main.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between pt-1 pb-1 animate-card">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <div>
+                <span class="text-white/80 text-xs">Анкета гравця</span>
+                <h2 class="text-xl font-semibold text-white leading-tight">${escapeHtml(draftParticipant.name)}</h2>
+              </div>
+              <div class="glass-pill px-3 py-1 rounded-full text-xs text-white font-medium">
+                ${escapeHtml(budgetLabel)}
+              </div>
+            </div>
+
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1.5">
+              ${SLIDE_META.map((s, idx) => `
+                <button onclick="setSurveySlide(${idx})"
+                  class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+                    idx === surveySlide
+                      ? 'bg-white text-[#5A0B1D] shadow-sm'
+                      : 'bg-white/25 text-white hover:bg-white/35'
+                  }">
+                  ${s.pill}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="relative my-1.5 flex-1 flex items-center"
+               ontouchstart="handleTouchStart(event)"
+               ontouchend="handleTouchEnd(event)">
+
+            <div class="glass-card w-full h-[450px] p-5 flex flex-col justify-between relative z-10 overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-[#A8384D]">Слайд ${surveySlide + 1} з 5</span>
+                  <div class="flex items-center gap-1.5">
+                    ${[0,1,2,3,4].map(i => `
+                      <button onclick="setSurveySlide(${i})" class="h-1.5 rounded-full transition-all ${
+                        i === surveySlide ? 'w-5 bg-[#5A0B1D]' : 'w-1.5 bg-[#A8384D]/35'
+                      }"></button>
+                    `).join('')}
+                  </div>
+                </div>
+                <h3 class="text-lg font-semibold text-[#5A0B1D] mt-1">${meta.title}</h3>
+                <p class="text-xs text-[#8A2236]">${meta.subtitle}</p>
+              </div>
+
+              <div class="flex-1 overflow-y-auto no-scrollbar my-3 pr-0.5">
+                ${renderSurveySlideBody()}
+              </div>
+
+              <div class="pt-2 border-t border-[#A8384D]/15 flex items-center justify-between gap-3">
+                <button onclick="prevSlide()" ${surveySlide === 0 ? 'disabled' : ''}
+                  class="w-11 h-11 rounded-full flex items-center justify-center border border-[#A8384D]/25 transition ${
+                    surveySlide === 0
+                      ? 'opacity-30 cursor-not-allowed text-[#8A2236]'
+                      : 'bg-white/80 text-[#5A0B1D] hover:bg-white active:scale-95 shadow-sm'
+                  }">
+                  ←
+                </button>
+
+                ${surveySlide < 4 ? `
+                  <button onclick="nextSlide()" class="flex-1 h-11 rounded-full bg-[#8A2236]/15 hover:bg-[#8A2236]/25 text-[#5A0B1D] text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-98">
+                    <span>Далі</span>
+                  </button>
+                ` : `
+                  <button onclick="savePlayerWishlist()" class="flex-1 h-11 rounded-full bg-[#5A0B1D] hover:bg-[#7A1029] text-[#FFF3EF] text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md transition active:scale-95">
+                    <span>✨ Зберегти мій вішліст</span>
+                  </button>
+                `}
+
+                <button onclick="nextSlide()" ${surveySlide === 4 ? 'disabled' : ''}
+                  class="w-11 h-11 rounded-full flex items-center justify-center border border-[#A8384D]/25 transition ${
+                    surveySlide === 4
+                      ? 'opacity-30 cursor-not-allowed text-[#8A2236]'
+                      : 'bg-white/80 text-[#5A0B1D] hover:bg-white active:scale-95 shadow-sm'
+                  }">
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSurveySlideBody() {
+      const categories = currentRoom.giftCategories || DEFAULT_GIFT_CATEGORIES;
+
+      if (surveySlide === 0) {
+        return `
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${categories.map((cat, catIdx) => {
+              const selected = draftParticipant.categories.includes(cat);
+              return `
+                <button onclick="toggleDraftCategory(${catIdx})"
+                  class="text-left px-3.5 py-2.5 rounded-2xl text-xs font-medium transition-all flex items-center gap-2 ${
+                    selected
+                      ? 'bg-[#5A0B1D] text-[#FFF3EF] shadow-sm scale-[1.01]'
+                      : 'bg-white/75 text-[#5A0B1D] border border-[#A8384D]/20 hover:bg-white'
+                  }">
+                  <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
+                    selected ? 'bg-[#C4505F] text-white' : 'bg-[#A8384D]/15 text-transparent'
+                  }">✓</span>
+                  <span>${escapeHtml(cat)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      if (surveySlide === 1) {
+        return `
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-medium text-[#8A2236] mb-1">Що саме хотілося б отримати?</label>
+              <textarea id="draft-wish-text" rows="3" placeholder="Опиши побажання..."
+                oninput="setDraftField('wishText', this.value)"
+                class="w-full bg-white/85 border border-[#A8384D]/25 rounded-2xl p-3 text-xs text-[#5A0B1D] placeholder-[#B04A5A]/60 focus:outline-none focus:ring-2 focus:ring-[#8A2236]">${escapeHtml(draftParticipant.wishText)}</textarea>
+            </div>
+
+            <div class="bg-[#8A2236]/8 rounded-2xl p-3 space-y-2">
+              <label class="block text-[11px] font-medium text-[#5A0B1D]">Додати посилання на товар</label>
+              <input id="new-link-title" type="text" placeholder="Назва товару"
+                class="w-full bg-white/90 border border-[#A8384D]/20 rounded-xl px-3 py-2 text-xs text-[#5A0B1D] focus:outline-none" />
+              <div class="flex gap-1.5">
+                <input id="new-link-url" type="url" placeholder="https://..."
+                  class="flex-1 bg-white/90 border border-[#A8384D]/20 rounded-xl px-3 py-2 text-xs text-[#5A0B1D] focus:outline-none" />
+                <button onclick="addDraftLink()" class="px-3.5 py-2 rounded-xl bg-[#8A2236] text-white text-xs font-medium hover:bg-[#6F1A2B] transition">
+                  + Додати
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              ${draftParticipant.links.map((lnk, idx) => `
+                <div class="flex items-center justify-between bg-white/85 border border-[#A8384D]/20 rounded-xl px-3 py-2">
+                  <a href="${escapeAttr(safeUrl(lnk.url))}" target="_blank" rel="noopener" class="flex items-center gap-2 text-xs text-[#5A0B1D] font-medium truncate pr-2 hover:underline">
+                    <span>🔗</span>
+                    <span class="truncate">${escapeHtml(lnk.title || lnk.url)}</span>
+                  </a>
+                  <button onclick="removeDraftLink(${idx})" class="text-[#A8384D] hover:text-red-600 text-xs px-1">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (surveySlide === 2) {
+        const photos = draftParticipant.photos || [];
+        const currentPhoto = photos[draftPhotoIndex] || null;
+        return `
+          <div class="space-y-3">
+            ${currentPhoto ? `
+              <div class="relative">
+                <div class="photo-soft-frame h-48 w-full bg-[#F7D4D8]">
+                  <img src="${escapeAttr(currentPhoto)}" alt="Референс" class="w-full h-full object-cover" />
+                </div>
+                <button onclick="removeDraftPhoto(${draftPhotoIndex})"
+                  class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#5A0B1D]/75 text-white text-xs flex items-center justify-center hover:bg-[#5A0B1D]">
+                  ✕
+                </button>
+                ${photos.length > 1 ? `
+                  <div class="flex justify-center gap-1.5 mt-2">
+                    ${photos.map((_, idx) => `
+                      <button onclick="selectDraftPhoto(${idx})"
+                        class="px-2 py-0.5 rounded-full text-[10px] font-medium ${
+                          idx === draftPhotoIndex ? 'bg-[#5A0B1D] text-white' : 'bg-[#A8384D]/20 text-[#5A0B1D]'
+                        }">Фото ${idx + 1}</button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="h-44 rounded-2xl border-2 border-dashed border-[#A8384D]/30 bg-white/40 flex flex-col items-center justify-center text-center p-4">
+                <span class="text-2xl mb-1">📸</span>
+                <p class="text-xs text-[#8A2236] font-medium">Додай фото-приклад подарунка</p>
+                <p class="text-[11px] text-[#A8384D]">Лише завантаження з пристрою (до 3 фото)</p>
+              </div>
+            `}
+
+            <label class="cursor-pointer w-full py-3 px-4 rounded-2xl bg-[#8A2236]/15 hover:bg-[#8A2236]/25 text-[#5A0B1D] text-xs font-medium flex items-center justify-center gap-2 transition">
+              <span>📁 Завантажити фото з пристрою</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+            </label>
+          </div>
+        `;
+      }
+
+      if (surveySlide === 3) {
+        return `
+          <div class="space-y-3 pt-1">
+            <div class="bg-[#1F6B45]/12 border border-[#1F6B45]/25 rounded-2xl p-3.5 text-xs text-[#5A0B1D]">
+              <p class="font-medium mb-1">💡 Навіщо це потрібно?</p>
+              <p class="text-[#8A2236] leading-relaxed">
+                Вкажи алергії, небажані аромати або речі, яких у тебе вже забагато.
+              </p>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-[#8A2236] mb-1">Чого точно не дарувати:</label>
+              <textarea id="draft-red-flags" rows="4" placeholder="Вкажи обмеження або табу..."
+                oninput="setDraftField('redFlags', this.value)"
+                class="w-full bg-white/85 border border-[#A8384D]/25 rounded-2xl p-3 text-xs text-[#5A0B1D] placeholder-[#B04A5A]/60 focus:outline-none focus:ring-2 focus:ring-[#8A2236]">${escapeHtml(draftParticipant.redFlags)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      if (surveySlide === 4) {
+        const budgetLabel = `~${currentRoom.budgetAmount} грн`;
+        return `
+          <div class="space-y-3">
+            <div class="bg-white/90 rounded-2xl p-3.5 border border-[#A8384D]/20 space-y-2.5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#B04A5A] to-[#1F6B45] text-white text-xs font-bold flex items-center justify-center">
+                    ${escapeHtml(draftParticipant.name.charAt(0).toUpperCase())}
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-[#5A0B1D]">${escapeHtml(draftParticipant.name)}</div>
+                    <div class="text-[10px] text-[#A8384D]">Вішліст • ${escapeHtml(budgetLabel)}</div>
+                  </div>
+                </div>
+                <span class="text-sm">🎄</span>
+              </div>
+
+              ${draftParticipant.photos.length > 0 ? `
+                <div class="photo-soft-frame h-32 w-full">
+                  <img src="${escapeAttr(draftParticipant.photos[0])}" class="w-full h-full object-cover" />
+                </div>
+              ` : ''}
+
+              ${draftParticipant.categories.length > 0 ? `
+                <div class="flex flex-wrap gap-1">
+                  ${draftParticipant.categories.map(c => `
+                    <span class="px-2 py-0.5 rounded-full bg-[#8A2236]/12 text-[#5A0B1D] text-[10px] font-medium">${escapeHtml(c)}</span>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <p class="text-xs text-[#5A0B1D] leading-relaxed">
+                ${draftParticipant.wishText ? escapeHtml(draftParticipant.wishText) : '<span class="text-[#A8384D] italic">Без додаткового текстового опису</span>'}
+              </p>
+
+              ${draftParticipant.links.length > 0 ? `
+                <div class="space-y-1">
+                  ${draftParticipant.links.map(l => `
+                    <div class="text-[11px] text-[#8A2236] font-medium truncate">🔗 ${escapeHtml(l.title || l.url)}</div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              ${draftParticipant.redFlags ? `
+                <div class="bg-[#E8B94A]/20 rounded-xl px-2.5 py-1.5 text-[11px] text-[#1F6B45]">
+                  <strong>Табу:</strong> ${escapeHtml(draftParticipant.redFlags)}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.setSurveySlide = function(idx) {
+      syncDraftFieldsFromDom();
+      surveySlide = Math.max(0, Math.min(4, idx));
+      renderSurvey();
+    };
+
+    window.prevSlide = function() {
+      syncDraftFieldsFromDom();
+      if (surveySlide > 0) {
+        surveySlide--;
+        renderSurvey();
+      }
+    };
+
+    window.nextSlide = function() {
+      syncDraftFieldsFromDom();
+      if (surveySlide < 4) {
+        surveySlide++;
+        renderSurvey();
+      }
+    };
+
+    window.handleTouchStart = function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    };
+
+    window.handleTouchEnd = function(e) {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 48) {
+        if (diff > 0) window.nextSlide();
+        else window.prevSlide();
+      }
+    };
+
+    window.toggleDraftCategory = function(catIdx) {
+      syncDraftFieldsFromDom();
+      const cat = (currentRoom.giftCategories || DEFAULT_GIFT_CATEGORIES)[catIdx];
+      if (cat === undefined) return;
+      const idx = draftParticipant.categories.indexOf(cat);
+      if (idx >= 0) draftParticipant.categories.splice(idx, 1);
+      else draftParticipant.categories.push(cat);
+      renderSurvey();
+    };
+
+    window.addDraftLink = function() {
+      syncDraftFieldsFromDom();
+      const titleEl = document.getElementById('new-link-title');
+      const urlEl = document.getElementById('new-link-url');
+      let url = (urlEl?.value || '').trim();
+      const title = (titleEl?.value || '').trim();
+      if (!url) {
+        showToast('Встав посилання (URL)');
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+      draftParticipant.links.push({ title: title || url, url });
+      renderSurvey();
+      showToast('Посилання додано');
+    };
+
+    window.removeDraftLink = function(idx) {
+      syncDraftFieldsFromDom();
+      draftParticipant.links.splice(idx, 1);
+      renderSurvey();
+    };
+
+    window.handlePhotoUpload = function(e) {
+      syncDraftFieldsFromDom();
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      if (draftParticipant.photos.length >= 3) {
+        showToast('Можна додати до 3 фото в одну анкету');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSide = 420;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          draftParticipant.photos.push(dataUrl);
+          draftPhotoIndex = draftParticipant.photos.length - 1;
+          renderSurvey();
+          showToast('Фото додано');
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.removeDraftPhoto = function(idx) {
+      syncDraftFieldsFromDom();
+      draftParticipant.photos.splice(idx, 1);
+      draftPhotoIndex = Math.max(0, draftPhotoIndex - 1);
+      renderSurvey();
+    };
+
+    window.savePlayerWishlist = async function() {
+      syncDraftFieldsFromDom();
+      try {
+        await persistParticipantSave(draftParticipant);
+        showToast('Твій вішліст збережено! 🎄');
+        currentView = 'room_welcome';
+        render();
+      } catch (err) {
+        console.error(err);
+        showToast('Помилка збереження (спробуй видалити зайве фото)');
+      }
+    };
+
+    function renderResult() {
+      const main = document.getElementById('main-content');
+      const santa = participants.find(p => p.id === activePlayerId);
+      const receiver = santa ? participants.find(p => p.id === santa.assignedToId) : null;
+
+      if (!santa || !receiver) {
+        currentView = 'room_welcome';
+        render();
+        return;
+      }
+
+      if (!isGiftOpened) {
+        main.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center text-center px-3 animate-card">
+            <div class="glass-card w-full p-7 space-y-5">
+              <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-[#B04A5A] to-[#1F6B45] flex items-center justify-center text-4xl shadow-lg tree-glow">
+                🎄
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-[#A8384D] font-semibold">Привіт, ${escapeHtml(santa.name)}!</p>
+                <h2 class="text-2xl font-bold text-[#5A0B1D] mt-1">Жеребкування відбулося</h2>
+                <p class="text-xs text-[#8A2236] mt-2 leading-relaxed">
+                  Твій підопічний вже обраний. Натисни нижче, щоб відкрити його картку-вішліст.
+                </p>
+              </div>
+              <button onclick="openGift()"
+                class="w-full py-3.5 rounded-2xl bg-[#5A0B1D] hover:bg-[#7A1029] text-[#FFF3EF] font-semibold text-sm shadow-lg transition active:scale-95">
+                ✨ Відкрити свого підопічного
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const photos = receiver.photos || [];
+      const activePhoto = photos[resultPhotoIndex] || null;
+      const budgetLabel = `~${currentRoom.budgetAmount} грн`;
+
+      main.innerHTML = `
+        <div class="flex-1 flex flex-col gap-3.5 pt-1 pb-4 animate-reveal">
+          <div class="glass-card p-5 text-center relative">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#1F6B45]/15 text-[#1F6B45] text-[11px] font-semibold mb-2">
+              Твій підопічний • Бюджет ${escapeHtml(budgetLabel)}
+            </span>
+
+            <div class="relative w-20 h-20 mx-auto my-1">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#C4505F] to-[#8A2236] text-white text-3xl font-bold flex items-center justify-center shadow-md border-2 border-white">
+                ${escapeHtml(receiver.name.charAt(0).toUpperCase())}
+              </div>
+              <div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-white shadow flex items-center justify-center text-base">🎄</div>
+            </div>
+
+            <h2 class="text-2xl font-bold text-[#5A0B1D] mt-2">${escapeHtml(receiver.name)}</h2>
+            <p class="text-xs text-[#8A2236]">Ось що порадує цю людину найбільше</p>
+
+            ${receiver.categories && receiver.categories.length > 0 ? `
+              <div class="grid grid-cols-2 gap-2 mt-4 text-left">
+                ${receiver.categories.map(cat => `
+                  <div class="bg-white/80 border border-[#A8384D]/15 rounded-2xl p-2.5 flex items-start gap-2">
+                    <span class="text-sm">🎁</span>
+                    <span class="text-[11px] font-medium text-[#5A0B1D] leading-snug">${escapeHtml(cat)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="glass-card p-4 space-y-2.5">
+            <div class="text-xs font-semibold text-[#5A0B1D]">✨ Деталі вішліста</div>
+            <p class="text-xs text-[#5A0B1D]/90 leading-relaxed bg-white/65 rounded-2xl p-3">
+              ${receiver.wishText ? escapeHtml(receiver.wishText) : 'Учасник не залишив додаткового тексту — орієнтуйся на обрані категорії!'}
+            </p>
+
+            ${receiver.redFlags ? `
+              <div class="bg-[#1F6B45]/12 border border-[#1F6B45]/25 rounded-2xl p-3 flex items-start gap-2">
+                <span class="text-sm">🚫</span>
+                <div class="text-xs text-[#5A0B1D]">
+                  <span class="font-semibold">Чого точно не дарувати:</span>
+                  <span class="text-[#8A2236]">${escapeHtml(receiver.redFlags)}</span>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${(photos.length > 0 || (receiver.links && receiver.links.length > 0)) ? `
+            <div class="glass-card p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#5A0B1D]">📸 Референси та посилання</span>
+                ${photos.length > 1 ? `
+                  <div class="flex gap-1">
+                    ${photos.map((_, idx) => `
+                      <button onclick="selectResultPhoto(${idx})"
+                        class="h-1.5 rounded-full transition-all ${
+                          idx === resultPhotoIndex ? 'w-4 bg-[#5A0B1D]' : 'w-1.5 bg-[#A8384D]/35'
+                        }"></button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              ${activePhoto ? `
+                <div class="relative">
+                  <div class="photo-soft-frame h-48 w-full bg-[#F7D4D8]">
+                    <img src="${escapeAttr(activePhoto)}" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+              ` : ''}
+
+              ${receiver.links && receiver.links.length > 0 ? `
+                <div class="space-y-1.5">
+                  ${receiver.links.map(lnk => `
+                    <a href="${escapeAttr(safeUrl(lnk.url))}" target="_blank" rel="noopener"
+                       class="flex items-center justify-between bg-white/85 hover:bg-white border border-[#A8384D]/20 rounded-2xl px-3.5 py-2.5 text-xs font-medium text-[#5A0B1D] transition">
+                      <span class="truncate pr-2">🔗 ${escapeHtml(lnk.title || lnk.url)}</span>
+                      <span class="text-[11px] text-[#A8384D] shrink-0">Відкрити ↗</span>
+                    </a>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    window.openAdminGate = function() {
+      if (!currentRoom || currentView === 'admin') return;
+      const modal = document.getElementById('admin-pin-modal');
+      const input = document.getElementById('pin-input');
+      input.value = '';
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 100);
+    };
+
+    window.closeAdminGate = function() {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+    };
+
+    window.verifyPin = function() {
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === String(currentRoom.adminPin)) {
+        closeAdminGate();
+        currentView = 'admin';
+        render();
+      } else {
+        showToast('Невірний PIN-код адміна');
+      }
+    };
+
+    window.setAdminTab = function(tabName) {
+      adminTab = tabName;
+      renderAdmin();
+    };
+
+    function renderAdmin() {
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <div class="flex-1 flex flex-col gap-3 pt-1 pb-4 animate-card">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold text-white">Адмін • ${escapeHtml(currentRoom.code)}</h2>
+              <p class="text-xs text-white/80 truncate max-w-[220px]">${escapeHtml(currentRoom.title)}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="copyTextSafe('${escapeAttr(getInviteLink(currentRoom.code))}', 'Посилання-запрошення скопійовано!')"
+                class="glass-pill px-3 py-1.5 rounded-full text-xs text-white font-medium hover:bg-white/35">
+                🔗 Лінк
+              </button>
+              <button onclick="exitAdmin()"
+                class="glass-pill px-3 py-1.5 rounded-full text-xs text-white font-medium hover:bg-white/35">
+                Вийти
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 bg-white/25 p-1 rounded-2xl backdrop-blur-md">
+            <button onclick="setAdminTab('pairs')"
+              class="py-2 rounded-xl text-xs font-semibold transition ${
+                adminTab === 'pairs' ? 'bg-white text-[#5A0B1D] shadow-sm' : 'text-white hover:bg-white/15'
+              }">
+              🎲 Пари (${participants.length})
+            </button>
+            <button onclick="setAdminTab('participants')"
+              class="py-2 rounded-xl text-xs font-semibold transition ${
+                adminTab === 'participants' ? 'bg-white text-[#5A0B1D] shadow-sm' : 'text-white hover:bg-white/15'
+              }">
+              👥 Анкети
+            </button>
+            <button onclick="setAdminTab('settings')"
+              class="py-2 rounded-xl text-xs font-semibold transition ${
+                adminTab === 'settings' ? 'bg-white text-[#5A0B1D] shadow-sm' : 'text-white hover:bg-white/15'
+              }">
+              ⚙️ Умови
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto no-scrollbar space-y-3">
+            ${adminTab === 'pairs' ? renderAdminPairsTab() : ''}
+            ${adminTab === 'participants' ? renderAdminParticipantsTab() : ''}
+            ${adminTab === 'settings' ? renderAdminSettingsTab() : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminPairsTab() {
+      const validation = validateAssignments();
+      return `
+        <div class="glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#5A0B1D]">Жеребкування та ручний контроль</span>
+            <label class="flex items-center gap-1.5 text-[11px] text-[#8A2236] cursor-pointer">
+              <input type="checkbox" ${currentRoom.noMutualPairs ? 'checked' : ''}
+                onchange="setNoMutual(this.checked)" class="rounded accent-[#5A0B1D]" />
+              <span>Без взаємних А↔Б</span>
+            </label>
+          </div>
+
+          <button onclick="runCyclicRandomizer()"
+            class="w-full py-3 rounded-2xl bg-[#8A2236] hover:bg-[#6F1A2B] text-white text-xs font-semibold shadow transition active:scale-98">
+            🎲 Перемішати на рандом (Авто-розподіл)
+          </button>
+
+          ${participants.length > 0 ? `
+            <div class="space-y-2 pt-1">
+              ${participants.map(giver => {
+                const assignedId = giver.assignedToId || '';
+                return `
+                  <div class="flex items-center justify-between gap-2 bg-white/80 border border-[#A8384D]/20 rounded-2xl p-2.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-6 h-6 rounded-full bg-[#5A0B1D] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+                        ${escapeHtml(giver.name.charAt(0).toUpperCase())}
+                      </span>
+                      <span class="text-xs font-semibold text-[#5A0B1D] truncate">${escapeHtml(giver.name)}</span>
+                    </div>
+
+                    <span class="text-xs text-[#A8384D] font-bold">→</span>
+
+                    <select onchange="manualAssignPair('${giver.id}', this.value)"
+                      class="w-36 bg-[#FFF3EF] border border-[#A8384D]/30 rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#5A0B1D] focus:outline-none">
+                      <option value="">— Обрати —</option>
+                      ${participants
+                        .filter(r => r.id !== giver.id)
+                        .map(r => `
+                          <option value="${r.id}" ${r.id === assignedId ? 'selected' : ''}>
+                            ${escapeHtml(r.name)}
+                          </option>
+                        `).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <p class="text-xs text-[#8A2236] text-center py-4">Поки що в кімнаті немає учасників. Поділися посиланням-запрошенням!</p>
+          `}
+
+          <div class="rounded-2xl p-2.5 text-[11px] ${
+            validation.ok ? 'bg-[#1F6B45]/15 text-[#5A0B1D]' : 'bg-[#E8B94A]/25 text-[#8A2236]'
+          }">
+            ${validation.message}
+          </div>
+
+          <button onclick="copyAllPersonalLinks()"
+            class="w-full py-2.5 rounded-2xl bg-[#E8B94A]/30 hover:bg-[#E8B94A]/50 text-[#5A0B1D] text-xs font-semibold transition active:scale-95">
+            🔗 Скопіювати особисті лінки всіх учасників
+          </button>
+
+          <div class="pt-1 border-t border-[#A8384D]/15 flex gap-2">
+            ${currentRoom.gameStatus === 'collecting' ? `
+              <button onclick="publishRoomResults()"
+                class="flex-1 py-3 rounded-2xl bg-[#5A0B1D] hover:bg-[#7A1029] text-[#FFF3EF] text-xs font-semibold shadow-md transition active:scale-95">
+                🚀 Опублікувати результати для гравців
+              </button>
+            ` : `
+              <button onclick="unpublishRoomResults()"
+                class="flex-1 py-3 rounded-2xl bg-white border border-[#A8384D]/30 text-[#5A0B1D] text-xs font-semibold hover:bg-[#FFF3EF] transition">
+                ⏸ Повернути в режим збору анкет
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminParticipantsTab() {
+      return `
+        <div class="glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#5A0B1D]">Учасники (${participants.length})</span>
+          </div>
+
+          <div class="space-y-2">
+            ${participants.length > 0 ? participants.map(p => `
+              <div class="bg-white/80 border border-[#A8384D]/20 rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-[#5A0B1D] truncate">${escapeHtml(p.name)}</div>
+                  <div class="text-[11px] text-[#A8384D] truncate">
+                    ${(p.categories || []).length} категорій • ${(p.photos || []).length} фото • ${(p.links || []).length} лінків
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="copyPersonalLink('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#E8B94A]/30 text-[#5A0B1D] text-[11px] font-medium hover:bg-[#E8B94A]/50" title="Особистий лінк">🔗</button>
+                  <button onclick="openAdminPreview('${p.id}')"
+                    class="px-2.5 py-1.5 rounded-xl bg-[#8A2236]/15 text-[#5A0B1D] text-[11px] font-medium hover:bg-[#8A2236]/25">
+                    Анкета
+                  </button>
+                  <button onclick="deleteRoomParticipant('${p.id}')"
+                    class="w-7 h-7 rounded-xl bg-red-900/10 text-red-800 text-xs flex items-center justify-center hover:bg-red-900/20" title="Видалити">
+                    ✕
+                  </button>
+                </div>
+              </div>
+            `).join('') : `
+              <p class="text-xs text-[#8A2236] text-center py-4">Учасників поки немає.</p>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminSettingsTab() {
+      const cats = currentRoom.giftCategories || DEFAULT_GIFT_CATEGORIES;
+      return `
+        <div class="glass-card p-4 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-[#5A0B1D] mb-1.5">Бюджет гри (у грн — будь-яка сума)</label>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              ${[500, 1000, 1500, 2500].map(preset => `
+                <button onclick="updateRoomBudget(${preset})"
+                  class="px-3 py-1.5 rounded-full text-xs font-medium border ${
+                    Number(currentRoom.budgetAmount) === preset
+                      ? 'bg-[#5A0B1D] text-white border-[#5A0B1D]'
+                      : 'bg-white/75 text-[#5A0B1D] border-[#A8384D]/25'
+                  }">
+                  ~${preset} грн
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex gap-2">
+              <input id="admin-budget-input" type="number" min="50" step="50" value="${Number(currentRoom.budgetAmount) || 500}"
+                class="flex-1 bg-white/85 border border-[#A8384D]/25 rounded-xl px-3 py-2 text-xs font-semibold text-[#5A0B1D]" />
+              <button onclick="updateRoomBudget()" class="px-4 py-2 rounded-xl bg-[#8A2236] text-white text-xs font-medium">Зберегти</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#A8384D]/15">
+            <label class="block text-xs font-semibold text-[#5A0B1D] mb-1.5">Готові варіанти вибору (1-й слайд)</label>
+            <div class="flex gap-1.5 mb-2">
+              <input id="admin-new-cat" type="text" placeholder="Новий варіант подарунка..."
+                class="flex-1 bg-white/85 border border-[#A8384D]/25 rounded-xl px-3 py-2 text-xs text-[#5A0B1D]" />
+              <button onclick="addRoomGiftCategory()" class="px-3.5 py-2 rounded-xl bg-[#5A0B1D] text-white text-xs font-medium">+</button>
+            </div>
+            <div class="space-y-1.5 max-h-44 overflow-y-auto no-scrollbar">
+              ${cats.map((cat, idx) => `
+                <div class="flex items-center justify-between bg-white/75 rounded-xl px-3 py-2 text-xs text-[#5A0B1D]">
+                  <span class="truncate pr-2">${escapeHtml(cat)}</span>
+                  <button onclick="removeRoomGiftCategory(${idx})" class="text-[#A8384D] hover:text-red-600">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.runCyclicRandomizer = async function() {
+      if (participants.length < 2) {
+        showToast('Потрібно щонайменше 2 учасники');
+        return;
+      }
+
+      const list = [...participants];
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * i);
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+
+      const assignmentsMap = {};
+      for (let i = 0; i < list.length; i++) {
+        const giver = list[i];
+        const receiver = list[(i + 1) % list.length];
+        assignmentsMap[giver.id] = receiver.id;
+      }
+
+      await persistAllAssignments(assignmentsMap);
+      renderAdmin();
+      showToast('Рандомайзер розподілив усіх учасників!');
+    };
+
+    window.manualAssignPair = async function(giverId, receiverId) {
+      const target = participants.find(p => p.id === giverId);
+      if (!target) return;
+      target.assignedToId = receiverId || '';
+      await persistParticipantSave(target);
+      renderAdmin();
+    };
+
+    function validateAssignments() {
+      if (participants.length < 2) {
+        return { ok: false, message: '⚠️ Додай хоча б 2 учасників для гри.' };
+      }
+      const receivers = [];
+      for (const p of participants) {
+        if (!p.assignedToId) {
+          return { ok: false, message: '⚠️ Ще не всім учасникам призначено отримувача.' };
+        }
+        if (p.assignedToId === p.id) {
+          return { ok: false, message: '❌ Хтось призначений сам собі.' };
+        }
+        receivers.push(p.assignedToId);
+      }
+      const unique = new Set(receivers);
+      if (unique.size !== participants.length) {
+        return { ok: false, message: '⚠️ Увага: одному гравцю дарують кілька людей, а хтось залишився без подарунка.' };
+      }
+      return { ok: true, message: '✅ Ідеально! Кожен дарує і кожен отримує подарунок.' };
+    }
+
+    window.publishRoomResults = async function() {
+      const check = validateAssignments();
+      if (!check.ok) {
+        showToast('Спочатку розподіли пари для всіх учасників');
+        return;
+      }
+      await persistRoomUpdate({ gameStatus: 'drawn' });
+      renderAdmin();
+      showToast('Результати опубліковано!');
+    };
+
+    window.unpublishRoomResults = async function() {
+      await persistRoomUpdate({ gameStatus: 'collecting' });
+      renderAdmin();
+      showToast('Гру повернуто в режим редагування анкет');
+    };
+
+    window.openAdminPreview = function(id) {
+      const p = participants.find(item => item.id === id);
+      if (!p) return;
+      const modal = document.getElementById('admin-preview-modal');
+      const box = document.getElementById('admin-preview-content');
+      box.innerHTML = `
+        <div class="space-y-3 pr-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-full bg-[#5A0B1D] text-white font-bold flex items-center justify-center">
+              ${escapeHtml(p.name.charAt(0).toUpperCase())}
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-[#5A0B1D]">${escapeHtml(p.name)}</h3>
+              <p class="text-xs text-[#A8384D]">Анкета учасника</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${(p.categories || []).map(c => `<span class="px-2.5 py-1 rounded-full bg-[#8A2236]/12 text-[#5A0B1D] text-[11px] font-medium">${escapeHtml(c)}</span>`).join('')}
+          </div>
+
+          <div class="bg-white/75 rounded-2xl p-3 text-xs text-[#5A0B1D]">
+            <strong>Побажання:</strong> ${p.wishText ? escapeHtml(p.wishText) : 'Не вказано'}
+          </div>
+
+          ${p.redFlags ? `
+            <div class="bg-[#E8B94A]/25 rounded-2xl p-3 text-xs text-[#1F6B45]">
+              <strong>Табу:</strong> ${escapeHtml(p.redFlags)}
+            </div>
+          ` : ''}
+
+          ${(p.photos || []).length > 0 ? `
+            <div class="grid grid-cols-2 gap-2">
+              ${p.photos.map(src => `
+                <div class="photo-soft-frame h-28">
+                  <img src="${escapeAttr(src)}" class="w-full h-full object-cover" />
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${(p.links || []).length > 0 ? `
+            <div class="space-y-1">
+              ${p.links.map(l => `
+                <a href="${escapeAttr(safeUrl(l.url))}" target="_blank" class="block text-xs text-[#8A2236] underline truncate">🔗 ${escapeHtml(l.title || l.url)}</a>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    };
+
+    window.closeAdminPreview = function() {
+      document.getElementById('admin-preview-modal').classList.add('hidden');
+    };
+
+    window.deleteRoomParticipant = async function(id) {
+      await persistParticipantDelete(id);
+      renderAdmin();
+      showToast('Учасника видалено');
+    };
+
+    window.updateRoomBudget = async function(presetVal) {
+      const val = presetVal || parseInt(document.getElementById('admin-budget-input')?.value || '500', 10);
+      if (isNaN(val) || val <= 0) {
+        showToast('Вкажи коректну суму у гривнях');
+        return;
+      }
+      await persistRoomUpdate({ budgetAmount: val });
+      renderAdmin();
+      showToast(`Бюджет оновлено: ~${val} грн`);
+    };
+
+    window.addRoomGiftCategory = async function() {
+      const el = document.getElementById('admin-new-cat');
+      const val = (el?.value || '').trim();
+      if (!val) return;
+      const updated = [...(currentRoom.giftCategories || DEFAULT_GIFT_CATEGORIES), val];
+      await persistRoomUpdate({ giftCategories: updated });
+      renderAdmin();
+      showToast('Варіант подарунка додано');
+    };
+
+    window.removeRoomGiftCategory = async function(idx) {
+      const updated = [...(currentRoom.giftCategories || DEFAULT_GIFT_CATEGORIES)];
+      updated.splice(idx, 1);
+      await persistRoomUpdate({ giftCategories: updated });
+      renderAdmin();
+    };
+
+    window.enterCreatedRoom = function() {
+      const c = createdRoomSummary ? createdRoomSummary.code : '';
+      createdRoomSummary = null;
+      if (c) joinRoomByCode(c);
+    };
+    window.openGift = function() { isGiftOpened = true; renderResult(); };
+    window.exitAdmin = function() { currentView = 'room_welcome'; render(); };
+    window.selectDraftPhoto = function(i) { draftPhotoIndex = i; renderSurvey(); };
+    window.selectResultPhoto = function(i) { resultPhotoIndex = i; renderResult(); };
+    window.setNoMutual = function(v) { persistRoomUpdate({ noMutualPairs: Boolean(v) }); };
+    window.setDraftField = function(field, value) { if (draftParticipant) draftParticipant[field] = value; };
+
+    function safeUrl(u) {
+      const t = String(u === null || u === undefined ? '' : u).trim();
+      return /^https?:\/\//i.test(t) ? t : '#';
+    }
+
+    const TREE_MODES = [
+      { key: 'gold', msg: '✨ Золоті вогники' },
+      { key: 'multi', msg: '🌈 Різнокольорова гірлянда' },
+      { key: 'ice', msg: '❄️ Холодні срібні іскри' },
+      { key: 'off', msg: '🌙 Гірлянду вимкнено — торкнись ще раз' }
+    ];
+    let treeModeIdx = 0;
+    const TREE_BULBS = [[100,46],[87,76],[114,72],[74,106],[100,110],[128,104],[62,134],[88,140],[116,136],[142,130],[48,172],[78,168],[104,176],[132,170],[158,174]];
+
+    function treeMarkup(sizeClass) {
+      const mode = TREE_MODES[treeModeIdx].key;
+      const bulbs = TREE_BULBS.map((b, i) =>
+        `<circle class="bulb b${i % 4}" cx="${b[0]}" cy="${b[1]}" r="3.8" style="animation-delay:${(i * 0.23).toFixed(2)}s"/>`
+      ).join('');
+      const tier = 'fill="url(#treeGreen)" stroke="rgba(255,255,255,0.14)" stroke-linejoin="round"';
+      return `
+        <div class="tree-wrap relative inline-flex items-center justify-center" data-mode="${mode}">
+          <div class="tree-halo"></div>
+          <button type="button" class="tree-btn relative z-10" onclick="treeClick(event)" aria-label="Інтерактивна ялинка: торкнись, щоб змінити гірлянду">
+            <svg class="tree-svg ${sizeClass}" viewBox="0 0 200 220" fill="none">
+              <defs>
+                <linearGradient id="treeGreen" x1="100" y1="20" x2="100" y2="196" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0F8A47"/>
+                  <stop offset="55%" stop-color="#0A6B36"/>
+                  <stop offset="100%" stop-color="#044D26"/>
+                </linearGradient>
+              </defs>
+              <rect x="88" y="190" width="24" height="24" rx="4" fill="#5A2A14"/>
+              <path d="M100 96L168 182Q174 194 160 194L40 194Q26 194 32 182Z" ${tier}/>
+              <path d="M100 58L152 130Q157 140 146 140L54 140Q43 140 48 130Z" ${tier}/>
+              <path d="M100 24L138 84Q142 92 132 92L68 92Q58 92 62 84Z" ${tier}/>
+              <path d="M66 88Q100 104 134 88M52 136Q100 154 148 136M38 188Q100 208 162 188" stroke="#E8B94A" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+              ${bulbs}
+              <polygon class="tree-star" points="100,4 105,16 118,16 108,24 112,37 100,29 88,37 92,24 82,16 95,16" fill="#FFD76A"/>
+            </svg>
+          </button>
+          <div class="spark-layer"></div>
+        </div>
+      `;
+    }
+
+    function spawnTreeSparks(layer, key) {
+      if (!layer) return;
+      const palette = key === 'multi' ? ['#FF4D5E', '#FFD76A', '#5CE0FF', '#FF9BE0']
+        : key === 'ice' ? ['#FFFFFF', '#BFE6FF'] : ['#FFD76A', '#FFF1B8'];
+      for (let i = 0; i < 12; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'spark';
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 40 + Math.random() * 55;
+        sp.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+        sp.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 20) + 'px');
+        sp.style.background = palette[i % palette.length];
+        sp.style.color = palette[i % palette.length];
+        layer.appendChild(sp);
+        setTimeout(() => sp.remove(), 1000);
+      }
+    }
+
+    window.treeClick = function(e) {
+      const btn = e.currentTarget;
+      const wrap = btn.closest('.tree-wrap');
+      if (!wrap) return;
+      treeModeIdx = (treeModeIdx + 1) % TREE_MODES.length;
+      const m = TREE_MODES[treeModeIdx];
+      wrap.dataset.mode = m.key;
+      btn.classList.remove('wobble');
+      wrap.classList.remove('pulse');
+      void btn.offsetWidth;
+      btn.classList.add('wobble');
+      wrap.classList.add('pulse');
+      setTimeout(() => { btn.classList.remove('wobble'); wrap.classList.remove('pulse'); }, 800);
+      if (m.key !== 'off') spawnTreeSparks(wrap.querySelector('.spark-layer'), m.key);
+      showToast(m.msg);
+    };
+
+    function findPersonal() {
+      if (!personalKey) return null;
+      return participants.find(p => p.accessKey === personalKey || p.id === personalKey) || null;
+    }
+
+    function getPersonalLink(p) {
+      return getInviteLink(currentRoom.code) + '&me=' + encodeURIComponent(p.accessKey || p.id);
+    }
+
+    window.copyPersonalLink = function(id) {
+      const p = participants.find(x => x.id === id);
+      if (!p) return;
+      copyTextSafe(getPersonalLink(p), 'Особистий лінк для ' + p.name + ' скопійовано!');
+    };
+
+    window.copyAllPersonalLinks = function() {
+      if (participants.length === 0) { showToast('Учасників поки немає'); return; }
+      const lines = participants.map(p => p.name + ': ' + getPersonalLink(p));
+      copyTextSafe(lines.join('\n'), 'Лінки всіх учасників скопійовано!');
+    };
+
+    window.openMyResult = function() {
+      const me = findPersonal();
+      if (me) selectExistingPlayer(me.id);
+    };
+
+    function lockWelcomeIfDrawn() {
+      if (!currentRoom || currentRoom.gameStatus !== 'drawn') return;
+      const card = document.querySelector('#main-content .glass-card');
+      if (!card) return;
+      const me = findPersonal();
+      card.innerHTML = `
+        <div class="text-center space-y-3">
+          <div class="text-3xl">🎁</div>
+          <h3 class="text-base font-bold text-[#5A0B1D]">Жеребкування проведено</h3>
+          <p class="text-xs text-[#8A2236] leading-relaxed">
+            Кожен учасник бачить лише свою картку — за особистим посиланням, яке надсилає адмін.
+          </p>
+          ${me ? `
+            <button onclick="openMyResult()" class="w-full py-3.5 rounded-2xl bg-[#5A0B1D] hover:bg-[#7A1029] text-[#FFF3EF] font-semibold text-sm shadow-md transition active:scale-95">
+              🎁 Відкрити мого підопічного
+            </button>
+          ` : `
+            <p class="text-[11px] text-[#A8384D] italic">Немає свого лінка? Попроси його в адміна.</p>
+          `}
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      inner.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function render() {
+      if (personalKey && !personalHandled && currentView === 'room_welcome' && currentRoom && currentRoom.gameStatus === 'drawn') {
+        const me = findPersonal();
+        if (me && me.assignedToId) {
+          personalHandled = true;
+          activePlayerId = me.id;
+          isGiftOpened = false;
+          resultPhotoIndex = 0;
+          currentView = 'result';
+        }
+      }
+      updateHeaderUI();
+      if (currentView === 'loading') renderLoading();
+      else if (currentView === 'lobby') renderLobby();
+      else if (currentView === 'room_welcome') { renderRoomWelcome(); lockWelcomeIfDrawn(); }
+      else if (currentView === 'survey') renderSurvey();
+      else if (currentView === 'result') renderResult();
+      else if (currentView === 'admin') renderAdmin();
+      else renderLobby();
+    }
+
+    initBackend();
+  </script>
+</body>
+</html>
